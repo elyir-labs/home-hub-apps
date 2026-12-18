@@ -58,7 +58,7 @@ final class WidgetPictures: XCTestCase {
                 self.widget(w.0, w.1)
                     .shadow(color: .black.opacity(0.35), radius: 15, y: 10)
                     .offset(x: w.2, y: 288)
-                Text("Houses").font(.system(size: 12)).foregroundStyle(.white).shadow(color: .black.opacity(0.4), radius: 1, y: 1)
+                Text("Elyir Home").font(.system(size: 12)).foregroundStyle(.white).shadow(color: .black.opacity(0.4), radius: 1, y: 1)
                     .frame(width: w.1 == .systemMedium ? 342 : 164)
                     .offset(x: w.2, y: 458)
             }

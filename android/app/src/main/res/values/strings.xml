@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Houses</string>
+    <string name="app_name">Elyir Home</string>
     <string name="unreachable">Can’t reach your houses right now. Check that this phone is online.</string>
 
     <!-- The widget picker, and the house the widget shows there before it is added. -->

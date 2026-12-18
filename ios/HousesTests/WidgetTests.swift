@@ -132,7 +132,7 @@ final class WidgetTests: XCTestCase {
 
     func testWithNoHousesItSaysWhereToAddOne() {
         let f = Face.make(house: nil, fresh: nil, kept: nil, tap: nil, now: now)
-        XCTAssertFalse(f.hasHouse); XCTAssertEqual(f.lines, ["Open Houses to add your house."])
+        XCTAssertFalse(f.hasHouse); XCTAssertEqual(f.lines, ["Open Elyir Home to add your house."])
     }
 
     func testATapIsAnsweredInThePanelsOwnWordsUntilTheNextRefresh() {

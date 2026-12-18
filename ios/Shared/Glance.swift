@@ -209,7 +209,7 @@ struct Face: Equatable {
 }
 
 enum Words {
-    static let noHouses = "Open Houses to add your house."
+    static let noHouses = "Open Elyir Home to add your house."
     static let unreachable = "Can’t reach it right now"
 
     static func couldNotReach(_ name: String) -> String { "Couldn’t reach \(name)." }

@@ -149,7 +149,7 @@ class WidgetTest {
 
     @Test fun withNoHousesItSaysWhereToAddOne() {
         val f = Face.make(null, null, null, null, now)
-        assertFalse(f.hasHouse); assertEquals(listOf("Open Houses to add your house."), f.lines)
+        assertFalse(f.hasHouse); assertEquals(listOf("Open Elyir Home to add your house."), f.lines)
     }
 
     @Test fun aTapIsAnsweredInThePanelsOwnWordsUntilTheNextRefresh() {
