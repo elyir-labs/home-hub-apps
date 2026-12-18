@@ -209,7 +209,7 @@ data class Face(
 }
 
 object Words {
-    const val NO_HOUSES = "Open Houses to add your house."
+    const val NO_HOUSES = "Open Elyir Home to add your house."
     const val UNREACHABLE = "Can’t reach it right now"
 
     fun couldNotReach(name: String) = "Couldn’t reach $name."

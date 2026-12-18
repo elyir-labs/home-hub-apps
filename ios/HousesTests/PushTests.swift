@@ -16,7 +16,7 @@ final class PushTests: XCTestCase {
     }
 
     private func arrived(_ sealed: Data, h: String = "maple-court") -> [AnyHashable: Any] {
-        ["aps": ["alert": ["title": "Houses", "body": "One of your houses needs a look."], "mutable-content": 1, "thread-id": h],
+        ["aps": ["alert": ["title": "Elyir Home", "body": "One of your houses needs a look."], "mutable-content": 1, "thread-id": h],
          "h": h, "s": sealed.base64URL]
     }
 
@@ -126,7 +126,7 @@ final class PushTests: XCTestCase {
 
     func testTheExtensionChangesOnlyTheTitleTheBodyAndTheThread() throws {
         let content = UNMutableNotificationContent()
-        content.title = "Houses"
+        content.title = "Elyir Home"
         content.body = "One of your houses needs a look."
         content.threadIdentifier = "maple-court-thread"
         content.sound = .default
@@ -143,7 +143,7 @@ final class PushTests: XCTestCase {
 
         let stranger = PushKeys(privateKey: P256.KeyAgreement.PrivateKey(), auth: keys.auth)
         let plain = Delivery.content(of: request, keys: stranger, houses: [maple])
-        XCTAssertEqual(plain.title, "Houses")
+        XCTAssertEqual(plain.title, "Elyir Home")
         XCTAssertEqual(plain.body, "One of your houses needs a look.")
         XCTAssertEqual(plain.threadIdentifier, "maple-court-thread")
     }
