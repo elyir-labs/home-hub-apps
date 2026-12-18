@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Every house has a real certificate on elyir.app (docs/apps.md), so the app speaks https only. -->
+<!-- Every house has a real certificate on elyir.app (docs/apps.md), so the app speaks https only. The one exception
+     is not an http client and is not covered here: SetupStatus asks a hub on this Wi-Fi for /setup/status over a
+     socket to the address the network gave, because the hub's first door is plain http. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
 </network-security-config>

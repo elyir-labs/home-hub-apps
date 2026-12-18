@@ -3,7 +3,8 @@
  The app: one web view onto the Houses app, edge to edge on the panel's own night, with J over it until it is
  ready. Everything a house shows is the page's; this only keeps the page in the app, sends what should leave it to
  the system browser, passes the page's asks for the camera, the microphone and a file to Android, keeps the list of
- houses the page hands over for the widget, and opens the house a tap on the widget asked for.
+ houses the page hands over for the widget, opens the house a tap on the widget asked for, and carries the page's
+ setting up of a new hub to Bluetooth and the network (NearbyShell).
  */
 package app.elyir.houses
 
@@ -60,6 +61,7 @@ class Houses : Activity() {
     private var storefront: String? = null
     private var opening: String? = null
     private val keeping = Executors.newSingleThreadExecutor()
+    private val nearby by lazy { NearbyShell(this) { script -> web?.evaluateJavascript(script, null) } }
     private var shown = false
     private var failed = false
     private var asking: PermissionRequest? = null
@@ -167,9 +169,9 @@ class Houses : Activity() {
 
     /**
      * The Houses app hands over its list for the widget as `window.HousesShell.postMessage(json)` (docs/apps.md, "What
-     * the page gives the shell"). Only frames from the Houses app's own origin are given the object, and only its main
-     * frame is believed. A web view too old to say which frame is speaking gets no bridge at all, so there the widget
-     * only ever says "Open Elyir Home to add your house."
+     * the page gives the shell"), and asks for hubs nearby the same way. Only frames from the Houses app's own origin
+     * are given the object, and only its main frame is believed. A web view too old to say which frame is speaking gets
+     * no bridge at all, so there the widget only ever says "Open Elyir Home to add your house."
      */
     private fun listen(view: WebView) {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return
@@ -179,6 +181,7 @@ class Houses : Activity() {
     }
 
     private fun heard(body: String) {
+        NearbyAsk.parse(body)?.let { return nearby.heard(it) }
         val said = HousesMessage.parse(body) ?: return
         val context = applicationContext
         keeping.execute {
@@ -199,7 +202,10 @@ class Houses : Activity() {
             return true
         }
 
-        override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) { failed = false }
+        override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+            failed = false
+            nearby.forget()
+        }
 
         override fun onPageFinished(view: WebView, url: String?) {
             if (shown || failed) return
@@ -295,6 +301,7 @@ class Houses : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == NearbyShell.ASK) return nearby.permitted()
         if (requestCode != ASK_DEVICES) return
         asking?.let(::grantWhatIsAllowed)
         asking = null
@@ -327,6 +334,7 @@ class Houses : Activity() {
     override fun onDestroy() {
         ui.removeCallbacksAndMessages(null)
         keeping.shutdown()
+        nearby.close()
         web?.destroy()
         web = null
         super.onDestroy()

@@ -111,4 +111,27 @@ else opens `?shell=android&open=<id>` on that house.
   `ios/HousesTests/WidgetTests.swift`. The layouts are `res/layout/widget_small.xml` and `widget_medium.xml`; the
   picker shows them as they are, with a sample house.
 
+### Setting up a hub
+
+A new hub is found and given the house's Wi-Fi from inside the app (`design/app-setup/` in the hub's repository, A with
+B's press, decided 18 December 2026; the contract is `docs/apps.md`, "Setting up a hub from the app"). The Houses app
+draws every screen and does the handshake with the hub itself; a web view has no Bluetooth, so the shell only carries
+bytes, on the same `HousesShell` listener as the widget's list, heard from the Houses app's own main frame only.
+
+- `{type: 'nearby:look'}` asks for Bluetooth the first time (Android 12 and later: nearby devices, marked as never
+  used for location; before 12, location), scans for hubs advertising the setup service, and looks for
+  `_home-hub._tcp` on this Wi-Fi. The page hears `houses:nearby` `{found: [...]}` as the list changes, or
+  `{denied: 'bluetooth'}` or `{off: true}`, until `nearby:stop`. A hub on the Wi-Fi is asked `GET /setup/status`
+  over a plain socket to its address, two seconds at most, and that is the only plain http the app ever sends.
+- `nearby:connect`, `nearby:write` and `nearby:close` keep one link to a hub: the largest MTU it will take,
+  notifications on its outbox, and each piece written with a response, one at a time, in order. Every notification
+  goes to the page as `houses:nearby-data`, base64, in order; the link's `houses:nearby-link` says `open` with the
+  MTU, or `closed` with why (`asked`, `lost`, `failed`, `not-a-hub`, `write`, `denied`, `off`).
+- `nearby:join-wifi` asks Android to join the hub's own Wi-Fi (Android 10 and later) and binds the app to it until
+  `nearby:stop`, answering `houses:nearby-wifi` `{joined: true}`, `{denied: true}` or `{error}`.
+
+What is checked without a phone is in `Nearby.kt`, tested in `NearbyTest.kt`; the radio and the network are
+`NearbyShell.kt`. An emulator has no Bluetooth to scan with, so the Bluetooth half only runs on a real phone beside a
+hub waiting to be set up.
+
 Licensed under Apache-2.0 (`LICENSE`). The names and icons are not (`NOTICE`).
