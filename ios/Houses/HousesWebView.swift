@@ -27,7 +27,9 @@ struct HousesWebView: UIViewRepresentable {
         config.mediaTypesRequiringUserActionForPlayback = []
         // The panel opens the payment page a beat after the tap, once the address is claimed (docs/apps.md).
         config.preferences.javaScriptCanOpenWindowsAutomatically = true
-        config.userContentController.add(HousesMessages(home: home), name: "houses")
+        let messages = HousesMessages(home: home)
+        config.userContentController.add(messages, name: "houses")
+        context.coordinator.nearby = messages.nearby
         let view = WKWebView(frame: .zero, configuration: config)
         view.navigationDelegate = context.coordinator
         view.uiDelegate = context.coordinator
@@ -55,10 +57,13 @@ struct HousesWebView: UIViewRepresentable {
         let start: URL, home: URL
         var taps = 0
         let ready: () -> Void, failed: () -> Void
+        weak var nearby: NearbyShell?
         private var shown = false
         init(start: URL, home: URL, ready: @escaping () -> Void, failed: @escaping () -> Void) {
             self.start = start; self.home = home; self.ready = ready; self.failed = failed
         }
+
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) { nearby?.reset() }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             if !shown { shown = true; ready() }
@@ -94,19 +99,25 @@ struct HousesWebView: UIViewRepresentable {
         }
 
         /// The web content process can be ended by the system while the app is behind another; start the page again.
-        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            nearby?.reset()
+            webView.reload()
+        }
     }
 }
 
-/// The Houses app's list, handed over for the widget (`houses:list`), the house it opened (`houses:opened`), and
-/// its asks for this phone's push identity (`houses:push-identity`, answered as an event) and to stop (`houses:push-off`).
+/// The Houses app's list, handed over for the widget (`houses:list`), the house it opened (`houses:opened`), its asks
+/// for this phone's push identity (`houses:push-identity`, answered as an event) and to stop (`houses:push-off`), and
+/// setting up a hub nearby (`nearby:*`, NearbyShell).
 final class HousesMessages: NSObject, WKScriptMessageHandler {
     let home: URL
+    let nearby = NearbyShell()
     init(home: URL) { self.home = home }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard Shell.trusts(mainFrame: message.frameInfo.isMainFrame, host: message.frameInfo.securityOrigin.host, home: home),
-              let said = HousesMessage.parse(message.body) else { return }
+        guard Shell.trusts(mainFrame: message.frameInfo.isMainFrame, host: message.frameInfo.securityOrigin.host, home: home) else { return }
+        if let ask = NearbyAsk.parse(message.body) { return nearby.handle(ask, from: message.webView) }
+        guard let said = HousesMessage.parse(message.body) else { return }
         switch said {
         case .list(let houses):
             guard HouseStore.save(houses) else { return }
