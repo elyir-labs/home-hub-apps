@@ -173,7 +173,7 @@ final class WidgetTests: XCTestCase {
 
     func testTheListIsKeptInTheSharedKeychainGroupAndAHouseThatLeftTakesItsGlanceWithIt() throws {
         let group = try XCTUnwrap(Keychain.group)
-        XCTAssertTrue(group.hasSuffix("app.elyir.houses.shared"), group)
+        XCTAssertTrue(group.hasSuffix("com.elyir.home.shared"), group)
         Keychain.clear()
         defer { Keychain.clear() }
         XCTAssertTrue(HouseStore.save([home, elm]))

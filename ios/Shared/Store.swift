@@ -10,7 +10,7 @@ import Foundation
 import Security
 
 enum HouseStore {
-    static let group = "group.app.elyir.houses"
+    static let group = "group.com.elyir.home"
     static var defaults: UserDefaults { UserDefaults(suiteName: group) ?? .standard }
 
     static func houses() -> [HouseRecord] {
@@ -57,12 +57,12 @@ enum HouseStore {
 }
 
 enum Keychain {
-    /// `$(AppIdentifierPrefix)app.elyir.houses.shared`, from each target's Info.plist, so it carries the team's prefix.
+    /// `$(AppIdentifierPrefix)com.elyir.home.shared`, from each target's Info.plist, so it carries the team's prefix.
     static var group: String? { Bundle.main.object(forInfoDictionaryKey: "HousesKeychainGroup") as? String }
 
     private static func query(_ account: String) -> [String: Any] {
         var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-                                kSecAttrService as String: "app.elyir.houses",
+                                kSecAttrService as String: "com.elyir.home",
                                 kSecAttrAccount as String: account]
         if let group, !group.isEmpty { q[kSecAttrAccessGroup as String] = group }
         return q
