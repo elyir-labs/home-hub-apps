@@ -58,8 +58,8 @@ said. If anything is wrong it leaves the plain line. A tap opens that house
 The simulator gets a real sandbox token, but `xcrun simctl push` hands a notification straight to the home screen
 without running the service extension, so on a simulator it shows the plain line; the opening is tested in
 `ios/HousesTests/PushTests.swift`, including against a body sealed by Python's `http_ece`. A real phone needs the
-team's Push Notifications capability on `app.elyir.houses` (with the App Group and keychain group for
-`app.elyir.houses.notify`), and the sender needs Elyir's APNs key, which is not configured yet.
+team's Push Notifications capability on `com.elyir.home` (with the App Group and keychain group for
+`com.elyir.home.notify`), and the sender needs Elyir's APNs key, which is not configured yet.
 
 | | |
 |---|---|
@@ -82,10 +82,10 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 A debug build can be pointed at the Houses app's dev server, which the emulator reaches as `10.0.2.2`, the way the
 iOS scheme's `-houses` argument does it. It is kept until it is cleared with `-e houses ""`, and is read when the app
-starts, so `adb shell am force-stop app.elyir.houses` first if it is already running:
+starts, so `adb shell am force-stop com.elyir.home` first if it is already running:
 
 ```sh
-adb shell am start -n app.elyir.houses/.Houses -e houses http://10.0.2.2:5174/
+adb shell am start -n com.elyir.home/app.elyir.houses.Houses -e houses http://10.0.2.2:5174/
 ```
 
 Only a debug build may use plain http, and only to `10.0.2.2` and `localhost`. The page's camera needs a secure

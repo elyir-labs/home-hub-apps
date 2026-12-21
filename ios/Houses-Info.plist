@@ -13,7 +13,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>app.elyir.houses</string>
+			<string>com.elyir.home</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>houses</string>
@@ -21,7 +21,7 @@
 		</dict>
 	</array>
 	<key>HousesKeychainGroup</key>
-	<string>$(AppIdentifierPrefix)app.elyir.houses.shared</string>
+	<string>$(AppIdentifierPrefix)com.elyir.home.shared</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>At home, the app talks to your house over your Wi-Fi.</string>
 	<key>NSCameraUsageDescription</key>
