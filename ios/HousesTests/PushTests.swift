@@ -130,6 +130,7 @@ final class PushTests: XCTestCase {
         content.body = "One of your houses needs a look."
         content.threadIdentifier = "maple-court-thread"
         content.sound = .default
+        content.interruptionLevel = .timeSensitive
         content.categoryIdentifier = "needs"
         content.userInfo = arrived(try WebPush.seal(notice(), to: keys))
         let request = UNNotificationRequest(identifier: "n1", content: content, trigger: nil)
@@ -138,6 +139,7 @@ final class PushTests: XCTestCase {
         XCTAssertEqual(shown.body, "The back door is open.")
         XCTAssertEqual(shown.threadIdentifier, "maple-court")
         XCTAssertEqual(shown.sound, .default)
+        XCTAssertEqual(shown.interruptionLevel, .timeSensitive)
         XCTAssertEqual(shown.categoryIdentifier, "needs")
         XCTAssertEqual(shown.userInfo["s"] as? String, content.userInfo["s"] as? String)
 
