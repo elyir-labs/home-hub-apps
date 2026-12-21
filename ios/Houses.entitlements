@@ -8,11 +8,11 @@
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.app.elyir.houses</string>
+		<string>group.com.elyir.home</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)app.elyir.houses.shared</string>
+		<string>$(AppIdentifierPrefix)com.elyir.home.shared</string>
 	</array>
 </dict>
 </plist>

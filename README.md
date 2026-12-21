@@ -58,8 +58,8 @@ said. If anything is wrong it leaves the plain line. A tap opens that house
 The simulator gets a real sandbox token, but `xcrun simctl push` hands a notification straight to the home screen
 without running the service extension, so on a simulator it shows the plain line; the opening is tested in
 `ios/HousesTests/PushTests.swift`, including against a body sealed by Python's `http_ece`. A real phone needs the
-team's Push Notifications capability on `app.elyir.houses` (with the App Group and keychain group for
-`app.elyir.houses.notify`), and the sender needs Elyir's APNs key, which is not configured yet.
+team's Push Notifications capability on `com.elyir.home` (with the App Group and keychain group for
+`com.elyir.home.notify`), and the sender needs Elyir's APNs key, which is not configured yet.
 
 ## Setting up a hub (iOS)
 
@@ -92,7 +92,7 @@ from the app*. iOS: `ios/Houses/NearbyShell.swift`, with its rules in `ios/House
 The simulator has no Bluetooth (it answers `{off: true}`) and can't join a Wi-Fi, but it does find `_home-hub._tcp`
 on the Mac's network, so `dns-sd -R "Elyir Hub TEST" _home-hub._tcp local 5198` beside a server answering
 `/setup/status` shows the Wi-Fi half working. A real phone needs the team's Hotspot Configuration capability on
-`app.elyir.houses`.
+`com.elyir.home`.
 
 | | |
 |---|---|
@@ -115,10 +115,10 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 A debug build can be pointed at the Houses app's dev server, which the emulator reaches as `10.0.2.2`, the way the
 iOS scheme's `-houses` argument does it. It is kept until it is cleared with `-e houses ""`, and is read when the app
-starts, so `adb shell am force-stop app.elyir.houses` first if it is already running:
+starts, so `adb shell am force-stop com.elyir.home` first if it is already running:
 
 ```sh
-adb shell am start -n app.elyir.houses/.Houses -e houses http://10.0.2.2:5174/
+adb shell am start -n com.elyir.home/app.elyir.houses.Houses -e houses http://10.0.2.2:5174/
 ```
 
 Only a debug build may use plain http, and only to `10.0.2.2` and `localhost`. The page's camera needs a secure
@@ -143,5 +143,28 @@ else opens `?shell=android&open=<id>` on that house.
 - What it says is worked out in `Glance.kt`, free of Android, and tested in `WidgetTest.kt` with the same cases as
   `ios/HousesTests/WidgetTests.swift`. The layouts are `res/layout/widget_small.xml` and `widget_medium.xml`; the
   picker shows them as they are, with a sample house.
+
+### Setting up a hub
+
+A new hub is found and given the house's Wi-Fi from inside the app (`design/app-setup/` in the hub's repository, A with
+B's press, decided 18 December 2026; the contract is `docs/apps.md`, "Setting up a hub from the app"). The Houses app
+draws every screen and does the handshake with the hub itself; a web view has no Bluetooth, so the shell only carries
+bytes, on the same `HousesShell` listener as the widget's list, heard from the Houses app's own main frame only.
+
+- `{type: 'nearby:look'}` asks for Bluetooth the first time (Android 12 and later: nearby devices, marked as never
+  used for location; before 12, location), scans for hubs advertising the setup service, and looks for
+  `_home-hub._tcp` on this Wi-Fi. The page hears `houses:nearby` `{found: [...]}` as the list changes, or
+  `{denied: 'bluetooth'}` or `{off: true}`, until `nearby:stop`. A hub on the Wi-Fi is asked `GET /setup/status`
+  over a plain socket to its address, two seconds at most, and that is the only plain http the app ever sends.
+- `nearby:connect`, `nearby:write` and `nearby:close` keep one link to a hub: the largest MTU it will take,
+  notifications on its outbox, and each piece written with a response, one at a time, in order. Every notification
+  goes to the page as `houses:nearby-data`, base64, in order; the link's `houses:nearby-link` says `open` with the
+  MTU, or `closed` with why (`asked`, `lost`, `failed`, `not-a-hub`, `write`, `denied`, `off`).
+- `nearby:join-wifi` asks Android to join the hub's own Wi-Fi (Android 10 and later) and binds the app to it until
+  `nearby:stop`, answering `houses:nearby-wifi` `{joined: true}`, `{denied: true}` or `{error}`.
+
+What is checked without a phone is in `Nearby.kt`, tested in `NearbyTest.kt`; the radio and the network are
+`NearbyShell.kt`. An emulator has no Bluetooth to scan with, so the Bluetooth half only runs on a real phone beside a
+hub waiting to be set up.
 
 Licensed under Apache-2.0 (`LICENSE`). The names and icons are not (`NOTICE`).

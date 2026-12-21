@@ -5,7 +5,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>Elyir Home</string>
 	<key>HousesKeychainGroup</key>
-	<string>$(AppIdentifierPrefix)app.elyir.houses.shared</string>
+	<string>$(AppIdentifierPrefix)com.elyir.home.shared</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>
