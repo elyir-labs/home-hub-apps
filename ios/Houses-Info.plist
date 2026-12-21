@@ -22,6 +22,17 @@
 	</array>
 	<key>HousesKeychainGroup</key>
 	<string>$(AppIdentifierPrefix)com.elyir.home.shared</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>To find a new hub next to you and give it your Wi‑Fi. It doesn't look for anything else.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_home-hub._tcp</string>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>At home, the app talks to your house over your Wi-Fi.</string>
 	<key>NSCameraUsageDescription</key>

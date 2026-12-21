@@ -61,9 +61,42 @@ without running the service extension, so on a simulator it shows the plain line
 team's Push Notifications capability on `com.elyir.home` (with the App Group and keychain group for
 `com.elyir.home.notify`), and the sender needs Elyir's APNs key, which is not configured yet.
 
+## Setting up a hub (iOS)
+
+Decided on 18 December 2026 in the hub's `design/app-setup/` (A with B's press): Elyir Home finds a new hub by
+itself and gives it the house's Wi-Fi over Bluetooth, while the phone stays on its own Wi-Fi. The Houses app draws
+every screen and does the handshake with the code on the hub's label; **the app carries bytes and never knows what
+they say**, so a fix to the setup never waits on review. The contract is the hub's `docs/apps.md`, *Setting up a hub
+from the app*. iOS: `ios/Houses/NearbyShell.swift`, with its rules in `ios/Houses/Nearby.swift` and tested in
+`ios/HousesTests/NearbyTests.swift`.
+
+- **Looking.** `{type: 'nearby:look'}` on the same `houses` handler, from the Houses app's own main frame only. The
+  first look is what asks the person for Bluetooth. The app looks for the hub's setup service
+  (`6e1f0001-4c2b-4f61-9a3e-6c7970686f6e`) and for `_home-hub._tcp` on this Wi-Fi, and answers `houses:nearby`
+  `{found: [...]}` whenever a hub comes or goes or its signal moves, until `{type: 'nearby:stop'}`. A hub is
+  `{id, name, via: 'bluetooth', rssi}` or `{id, name, via: 'wifi', host, port, done}`, where `done` is `setup_done`
+  from `http://host:port/setup/status`, asked by the app with a two-second limit and no redirects, or `null`. That is
+  the only path the app ever asks. Bluetooth refused is `{denied: 'bluetooth'}` and Bluetooth off `{off: true}`; hubs
+  on this Wi-Fi are still listed after either.
+- **A link.** `{type: 'nearby:connect', id}` opens one: `houses:nearby-link` `{id, state: 'open', mtu}`. The `mtu` is
+  what one write can carry plus three (iOS's own limit for a write without response), so a piece the page cuts to
+  `mtu - 3` always goes as one write. `{type: 'nearby:write', id, data}` (base64 of one piece) writes it with
+  response, one at a time and in order; each notification from the hub is `houses:nearby-data` `{id, data}`, in
+  order. `{type: 'nearby:close', id}` and anything that ends a link answer `{id, state: 'closed', why}`, where `why` is
+  `asked`, `lost`, `failed` (it never connected), `write` (a write failed or was too long), `no-service`, `off`
+  (Bluetooth went off) or `unknown` (no such hub).
+- **The hub's own Wi-Fi**, the way without Bluetooth: `{type: 'nearby:join-wifi', ssid, password}` joins it with
+  `NEHotspotConfiguration`, once (`joinOnce`), and answers `houses:nearby-wifi` `{joined: true}`, `{denied: true}`
+  when the person says no, or `{error}`. The app leaves it on `nearby:stop`, or when the page is loaded again.
+
+The simulator has no Bluetooth (it answers `{off: true}`) and can't join a Wi-Fi, but it does find `_home-hub._tcp`
+on the Mac's network, so `dns-sd -R "Elyir Hub TEST" _home-hub._tcp local 5198` beside a server answering
+`/setup/status` shows the Wi-Fi half working. A real phone needs the team's Hotspot Configuration capability on
+`com.elyir.home`.
+
 | | |
 |---|---|
-| `ios/` | Swift, iOS 17 and later, with the widget and notifications. `open ios/Houses.xcodeproj` |
+| `ios/` | Swift, iOS 17 and later, with the widget, notifications and setting up a hub. `open ios/Houses.xcodeproj` |
 | `android/` | Kotlin, Android 8 and later. See below |
 
 Both start with J, drawn by the app from `startup.json` (`tools/startup.sh <hub checkout>` copies it from the hub's
