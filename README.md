@@ -171,3 +171,15 @@ What is checked without a phone is in `Nearby.kt`, tested in `NearbyTest.kt`; th
 hub waiting to be set up.
 
 Licensed under Apache-2.0 (`LICENSE`). The names and icons are not (`NOTICE`).
+
+## TestFlight
+
+`.github/workflows/testflight.yml`, run by hand from the Actions tab, archives the iOS app with Xcode 27 and uploads it
+to TestFlight, numbering each build by the run. Before its first run it needs:
+
+- the app record for `com.elyir.home` in App Store Connect;
+- an App Store Connect API key with the App Manager role or above, given as the repository secrets `ASC_KEY_ID`,
+  `ASC_ISSUER_ID` and `ASC_KEY_P8` (the .p8 file's text), and the team as `APPLE_TEAM_ID`.
+
+Signing is automatic: with the key, Xcode makes the distribution certificate and the profiles for the app, the widget
+and the notification extension itself, including their App Group and keychain group.
