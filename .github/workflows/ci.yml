@@ -25,7 +25,11 @@ jobs:
         run: ./gradlew test assembleDebug lint
 
   ios:
-    runs-on: macos-15
+    # The iPhone Duo's side column (reservedRegions) is only in the iOS 27.1 SDK and later. 27.3 is still a release
+    # candidate on this image, so take the newest final one.
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
       - name: tests
