@@ -163,7 +163,9 @@ final class ColumnWebView: WKWebView {
 
     private func column() -> Column? {
         var occluded: [CGRect] = []
+        #if compiler(>=6.4)    // the iOS 27.1 SDK; built with an older one, the page puts the bar at its own guess
         if #available(iOS 27.1, *) { occluded = reservedRegions(kind: .occlusion).map(\.frame) }
+        #endif
         return Column.of(size: bounds.size, left: safeAreaInsets.left, right: safeAreaInsets.right, occluded: occluded)
     }
 }
