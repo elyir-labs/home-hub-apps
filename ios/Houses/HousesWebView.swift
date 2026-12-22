@@ -30,7 +30,7 @@ struct HousesWebView: UIViewRepresentable {
         let messages = HousesMessages(home: home)
         config.userContentController.add(messages, name: "houses")
         context.coordinator.nearby = messages.nearby
-        let view = WKWebView(frame: .zero, configuration: config)
+        let view = ColumnWebView(frame: .zero, configuration: config)
         view.navigationDelegate = context.coordinator
         view.uiDelegate = context.coordinator
         view.isOpaque = false
@@ -63,9 +63,13 @@ struct HousesWebView: UIViewRepresentable {
             self.start = start; self.home = home; self.ready = ready; self.failed = failed
         }
 
-        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) { nearby?.reset() }
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            nearby?.reset()
+            (webView as? ColumnWebView)?.tell()
+        }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            (webView as? ColumnWebView)?.tell()
             if !shown { shown = true; ready() }
         }
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { retry(webView, error) }
@@ -142,5 +146,24 @@ final class HousesMessages: NSObject, WKScriptMessageHandler {
 extension PushAnswer {
     func tell(_ page: WKWebView?) {
         page?.evaluateJavaScript(script, completionHandler: nil)
+    }
+}
+
+/// Tells the page where the phone's side column is, whenever it moves (ColumnTests).
+final class ColumnWebView: WKWebView {
+    private var said: Column??
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let now = column()
+        if said != .some(now) { said = now; tell() }
+    }
+
+    func tell() { evaluateJavaScript(Column.script(column()), completionHandler: nil) }
+
+    private func column() -> Column? {
+        var occluded: [CGRect] = []
+        if #available(iOS 27.1, *) { occluded = reservedRegions(kind: .occlusion).map(\.frame) }
+        return Column.of(size: bounds.size, left: safeAreaInsets.left, right: safeAreaInsets.right, occluded: occluded)
     }
 }
