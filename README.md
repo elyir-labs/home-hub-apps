@@ -12,6 +12,8 @@ What the shells owe the page, and why they are shells, is decided in the hub's r
   (`design/store-app/`, C).
 - Anything opened toward somewhere other than the Houses app (paying, a help page) goes to the system browser.
   Paying never happens inside the app.
+- On a phone that keeps its own side column (the iPhone Duo), the app says where it is as `window.shellColumn` and a
+  `shell:column` event, so the page can put its bar in it (iOS: `ios/Houses/Column.swift`).
 - Nothing here draws a house. If a screen of the house needs changing, it changes in the hub's repository.
 
 ## The widget
