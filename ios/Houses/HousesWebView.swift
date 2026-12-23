@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import LocalAuthentication
 import SwiftUI
 import UIKit
 import WebKit
@@ -88,7 +89,7 @@ struct HousesWebView: UIViewRepresentable {
             guard let url = action.request.url else { return decisionHandler(.cancel) }
             let main = action.targetFrame?.isMainFrame ?? true
             if Shell.opensOutside(url, mainFrame: main, home: home) {
-                UIApplication.shared.open(url)
+                UIApplication.shared.open(Shell.outside(url, unlock: .here()))
                 return decisionHandler(.cancel)
             }
             decisionHandler(.allow)
@@ -97,7 +98,7 @@ struct HousesWebView: UIViewRepresentable {
         /// window.open and target="_blank", from the page or any house inside it: never a second web view.
         func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
             if let url = action.request.url {
-                if Shell.opensOutside(url, mainFrame: true, home: home) { UIApplication.shared.open(url) } else { webView.load(action.request) }
+                if Shell.opensOutside(url, mainFrame: true, home: home) { UIApplication.shared.open(Shell.outside(url, unlock: .here())) } else { webView.load(action.request) }
             }
             return nil
         }
@@ -165,5 +166,22 @@ final class ColumnWebView: WKWebView {
         var occluded: [CGRect] = []
         if #available(iOS 27.1, *) { occluded = reservedRegions(kind: .occlusion).map(\.frame) }
         return Column.of(size: bounds.size, left: safeAreaInsets.left, right: safeAreaInsets.right, occluded: occluded)
+    }
+}
+
+extension Shell.Unlock {
+    /// biometryType is filled in by canEvaluatePolicy even when nothing is enrolled, so a phone whose Touch ID isn't set
+    /// up still says touchid, not ready. Locked out after too many tries is still set up.
+    static func here() -> Shell.Unlock {
+        let context = LAContext()
+        var error: NSError?
+        let ready = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
+            || error?.code == LAError.biometryLockout.rawValue
+        switch context.biometryType {
+        case .faceID: return .init(kind: "faceid", ready: ready)
+        case .touchID: return .init(kind: "touchid", ready: ready)
+        case .opticID: return .init(kind: "opticid", ready: ready)
+        default: return .init(kind: "none", ready: false)
+        }
     }
 }

@@ -48,6 +48,25 @@ object Shell {
         return mapOf("USA" to "US")[code]
     }
 
+    /** What this phone has for signing in: fingerprint or none, and whether it is set up. */
+    data class Unlock(val kind: String, val ready: Boolean)
+
+    /**
+     * The Elyir account's page names a phone's unlock only when the app tells it, because a browser never says (the
+     * hub's design/sign-in-unlock/, A). Every link to it leaves for the browser carrying ?unlock=&unlock_ready=.
+     */
+    val ACCOUNTS = setOf("account.elyir.com")
+
+    fun outside(url: String, unlock: Unlock?): String {
+        val to = parse(url) ?: return url
+        if (unlock == null || to.host?.lowercase() !in ACCOUNTS) return url
+        val (head, fragment) = url.split('#', limit = 2).let { it[0] to it.getOrNull(1) }
+        val (path, query) = head.split('?', limit = 2).let { it[0] to it.getOrNull(1) }
+        val kept = query.orEmpty().split('&').filter { it.isNotEmpty() && it.substringBefore('=') !in setOf("unlock", "unlock_ready") }
+        val all = kept + "unlock=${unlock.kind}" + "unlock_ready=${if (unlock.ready) 1 else 0}"
+        return "$path?${all.joinToString("&")}" + (fragment?.let { "#$it" } ?: "")
+    }
+
     /**
      * Whether a navigation leaves the app for the system browser. The Houses app and the houses it frames stay;
      * a page opened toward anywhere else (paying, a help page) goes out, and so does anything that isn't the web.
