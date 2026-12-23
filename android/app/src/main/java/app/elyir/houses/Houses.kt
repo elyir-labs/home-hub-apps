@@ -14,6 +14,7 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.biometrics.BiometricManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -318,8 +319,22 @@ class Houses : Activity() {
 
     private fun openOutside(url: String) {
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE))
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Shell.outside(url, unlock()))).addCategory(Intent.CATEGORY_BROWSABLE))
         } catch (_: ActivityNotFoundException) {
+        }
+    }
+
+    /**
+     * What this phone has for signing in, for the account page. Only a fingerprint reader is named; a phone whose strong
+     * unlock is something else is told nothing, and the page says passkey. Before Android 11 nothing is said either.
+     */
+    private fun unlock(): Shell.Unlock? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        val can = getSystemService(BiometricManager::class.java)?.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ?: return null
+        return when {
+            packageManager.hasSystemFeature(PackageManager.FEATURE_FINGERPRINT) -> Shell.Unlock("fingerprint", can == BiometricManager.BIOMETRIC_SUCCESS)
+            can == BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> Shell.Unlock("none", false)
+            else -> null
         }
     }
 

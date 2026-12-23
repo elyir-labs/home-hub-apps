@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only to tell the account page whether this phone has a fingerprint set up (Shell.outside); nothing is unlocked. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- Asked for only when the page asks: the camera reads the code on something being added to the house,
          the microphone lets a person tell the house what to do out loud. -->
     <uses-permission android:name="android.permission.CAMERA" />

@@ -35,6 +35,23 @@ enum Shell {
         return ["USA": "US"][code]
     }
 
+    /// What this phone has for signing in: faceid, touchid, opticid or none, and whether it is set up.
+    struct Unlock: Equatable { let kind: String; let ready: Bool }
+
+    /// The Elyir account's page names a phone's unlock only when the app tells it, because a browser never says
+    /// (the hub's design/sign-in-unlock/, A). Every link to it leaves for the browser carrying ?unlock=&unlock_ready=.
+    static let accounts: Set<String> = ["account.elyir.com"]
+
+    static func outside(_ url: URL, unlock: Unlock?) -> URL {
+        guard let unlock, let host = url.host?.lowercased(), accounts.contains(host),
+              var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return url }
+        var query = (parts.queryItems ?? []).filter { $0.name != "unlock" && $0.name != "unlock_ready" }
+        query.append(URLQueryItem(name: "unlock", value: unlock.kind))
+        query.append(URLQueryItem(name: "unlock_ready", value: unlock.ready ? "1" : "0"))
+        parts.queryItems = query
+        return parts.url ?? url
+    }
+
     /// Whether a navigation leaves the app for the system browser. The Houses app and the houses it frames stay;
     /// a page opened toward anywhere else (paying, a help page) goes out, and so does anything that isn't the web.
     static func opensOutside(_ url: URL, mainFrame: Bool, home: URL = houses) -> Bool {

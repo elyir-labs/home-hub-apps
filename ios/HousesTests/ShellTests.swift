@@ -13,6 +13,23 @@ final class ShellTests: XCTestCase {
         XCTAssertEqual(Shell.start(storefront: "gb").absoluteString, "https://houses.elyir.app/?shell=ios&store=GB")
     }
 
+    func testTheAccountPageIsToldThisPhonesUnlock() {
+        let touch = Shell.Unlock(kind: "touchid", ready: true)
+        XCTAssertEqual(Shell.outside(URL(string: "https://account.elyir.com/continue?app=houses&challenge=x")!, unlock: touch).absoluteString,
+                       "https://account.elyir.com/continue?app=houses&challenge=x&unlock=touchid&unlock_ready=1")
+        XCTAssertEqual(Shell.outside(URL(string: "https://account.elyir.com/?unlock=faceid&unlock_ready=1")!, unlock: .init(kind: "touchid", ready: false)).absoluteString,
+                       "https://account.elyir.com/?unlock=touchid&unlock_ready=0")
+        XCTAssertEqual(Shell.outside(URL(string: "https://account.elyir.com")!, unlock: .init(kind: "none", ready: false)).absoluteString,
+                       "https://account.elyir.com?unlock=none&unlock_ready=0")
+    }
+
+    func testNoOtherPageIsToldAnything() {
+        let touch = Shell.Unlock(kind: "touchid", ready: true)
+        XCTAssertEqual(Shell.outside(URL(string: "https://pay.example/start?house=jordan")!, unlock: touch).absoluteString, "https://pay.example/start?house=jordan")
+        XCTAssertEqual(Shell.outside(URL(string: "https://account.elyir.com.example/")!, unlock: touch).absoluteString, "https://account.elyir.com.example/")
+        XCTAssertEqual(Shell.outside(URL(string: "https://account.elyir.com/")!, unlock: nil).absoluteString, "https://account.elyir.com/")
+    }
+
     func testTheHousesAppAndEveryHouseInsideItStay() {
         XCTAssertFalse(Shell.opensOutside(URL(string: "https://houses.elyir.app/add")!, mainFrame: true))
         XCTAssertFalse(Shell.opensOutside(URL(string: "https://maple-court.elyir.app/?app=1")!, mainFrame: false))

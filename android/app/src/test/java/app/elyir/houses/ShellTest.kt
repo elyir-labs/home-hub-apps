@@ -20,6 +20,22 @@ class ShellTest {
         assertEquals("https://houses.elyir.app/?shell=android&store=GB", Shell.start(storefront = "gb"))
     }
 
+    @Test fun theAccountPageIsToldThisPhonesUnlock() {
+        val finger = Shell.Unlock("fingerprint", ready = true)
+        assertEquals("https://account.elyir.com/continue?app=houses&challenge=x&unlock=fingerprint&unlock_ready=1",
+            Shell.outside("https://account.elyir.com/continue?app=houses&challenge=x", finger))
+        assertEquals("https://account.elyir.com/?unlock=fingerprint&unlock_ready=0",
+            Shell.outside("https://account.elyir.com/?unlock=none&unlock_ready=0", Shell.Unlock("fingerprint", ready = false)))
+        assertEquals("https://account.elyir.com/?unlock=none&unlock_ready=0", Shell.outside("https://account.elyir.com/", Shell.Unlock("none", ready = false)))
+    }
+
+    @Test fun noOtherPageIsToldAnything() {
+        val finger = Shell.Unlock("fingerprint", ready = true)
+        assertEquals("https://pay.example/start?house=jordan", Shell.outside("https://pay.example/start?house=jordan", finger))
+        assertEquals("https://account.elyir.com.example/", Shell.outside("https://account.elyir.com.example/", finger))
+        assertEquals("https://account.elyir.com/", Shell.outside("https://account.elyir.com/", null))
+    }
+
     @Test fun theHousesAppAndEveryHouseInsideItStay() {
         assertFalse(Shell.opensOutside("https://houses.elyir.app/add", mainFrame = true))
         assertFalse(Shell.opensOutside("https://maple-court.elyir.app/?app=1", mainFrame = false))
