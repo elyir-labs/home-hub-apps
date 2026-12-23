@@ -38,6 +38,6 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Elyir Home uses the camera to scan the code on a hub or device you’re adding.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Elyir Home uses the microphone when you talk to your house.</string>
+	<string>Elyir Home uses the microphone when you talk to your home.</string>
 </dict>
 </plist>

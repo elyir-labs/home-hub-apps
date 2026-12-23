@@ -101,7 +101,7 @@ struct StartupView: View {
                     Canvas { ctx, _ in draw(f, in: &ctx, k: k, ox: ox, oy: oy) }
                         .opacity(fadeIn)
                     if unreachable && !ready {
-                        Text("Can’t reach your houses right now. Check that this phone is online.")
+                        Text("Can’t reach your homes right now. Check that this phone is online.")
                             .font(.system(size: 15))
                             .foregroundStyle(Color(red: 0xb9 / 255, green: 0xb5 / 255, blue: 0xad / 255))
                             .multilineTextAlignment(.center)

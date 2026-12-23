@@ -67,7 +67,7 @@ enum HouseScene: String, Codable, CaseIterable, Sendable {
 
     var title: String { self == .asleep ? "Bedtime" : "Everything off" }
     /// The panel's own words once it has run.
-    var done: String { self == .asleep ? "Good night. The house is off." : "Everything is off." }
+    var done: String { self == .asleep ? "Good night. Everything is off." : "Everything is off." }
     var path: String { "home/intent/\(rawValue)" }
 }
 
@@ -209,7 +209,7 @@ struct Face: Equatable {
 }
 
 enum Words {
-    static let noHouses = "Open Elyir Home to add your house."
+    static let noHouses = "Open Elyir Home to add your home."
     static let unreachable = "Not answering"
 
     static func couldNotReach(_ name: String) -> String { "Couldn’t reach \(name)." }
