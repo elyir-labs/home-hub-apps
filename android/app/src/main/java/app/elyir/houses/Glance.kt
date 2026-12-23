@@ -83,7 +83,7 @@ data class Kept(val glance: Glance, val got: Long) {
 
 /** The two things people say to a whole house, as the panel's routines row has them. */
 enum class HouseScene(val title: String, val done: String) {
-    asleep("Bedtime", "Good night. The house is off."),
+    asleep("Bedtime", "Good night. Everything is off."),
     away("Everything off", "Everything is off.");
 
     val path: String get() = "home/intent/$name"
@@ -209,7 +209,7 @@ data class Face(
 }
 
 object Words {
-    const val NO_HOUSES = "Open Elyir Home to add your house."
+    const val NO_HOUSES = "Open Elyir Home to add your home."
     const val UNREACHABLE = "Not answering"
 
     fun couldNotReach(name: String) = "Couldn’t reach $name."

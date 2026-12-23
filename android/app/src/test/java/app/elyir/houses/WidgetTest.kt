@@ -150,12 +150,12 @@ class WidgetTest {
 
     @Test fun withNoHousesItSaysWhereToAddOne() {
         val f = Face.make(null, null, null, null, now)
-        assertFalse(f.hasHouse); assertEquals(listOf("Open Elyir Home to add your house."), f.lines)
+        assertFalse(f.hasHouse); assertEquals(listOf("Open Elyir Home to add your home."), f.lines)
     }
 
     @Test fun aTapIsAnsweredInThePanelsOwnWordsUntilTheNextRefresh() {
         val bed = Tap(home.id, HouseScene.asleep, true, now)
-        assertEquals(Face.Said("Good night. The house is off.", false), Face.make(home, glance(), null, bed, now).said)
+        assertEquals(Face.Said("Good night. Everything is off.", false), Face.make(home, glance(), null, bed, now).said)
         val off = Tap(home.id, HouseScene.away, true, now)
         assertEquals("Everything is off.", Face.make(home, glance(), null, off, now + 60_000).said?.text)
         val failed = Tap(home.id, HouseScene.away, false, now)

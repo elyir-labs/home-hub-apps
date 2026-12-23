@@ -1,13 +1,13 @@
 <resources>
     <string name="app_name">Elyir Home</string>
-    <string name="unreachable">Can’t reach your houses right now. Check that this phone is online.</string>
+    <string name="unreachable">Can’t reach your homes right now. Check that this phone is online.</string>
 
-    <!-- The widget picker, and the house the widget shows there before it is added. -->
-    <string name="widget_name">Your house</string>
-    <string name="widget_small_about">Your house’s weather, and what’s on or needs a look. Tap to open it.</string>
-    <string name="widget_medium_about">Your house’s weather and what’s on, with Bedtime and Everything off.</string>
-    <string name="widget_pick">Which house should this show?</string>
-    <string name="widget_house">House</string>
+    <!-- The widget picker, and the home the widget shows there before it is added. -->
+    <string name="widget_name">Your home</string>
+    <string name="widget_small_about">Your home’s weather, and what’s on or needs a look. Tap to open it.</string>
+    <string name="widget_medium_about">Your home’s weather and what’s on, with Bedtime and Everything off.</string>
+    <string name="widget_pick">Which home should this show?</string>
+    <string name="widget_house">Home</string>
     <string name="widget_sample_name" translatable="false">Home</string>
     <string name="widget_sample_temp" translatable="false">78°</string>
     <string name="widget_sample_lines" translatable="false">On in 5 rooms\n2 people home</string>

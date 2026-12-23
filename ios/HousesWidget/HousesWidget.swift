@@ -17,8 +17,8 @@ struct HouseWidget: Widget {
         AppIntentConfiguration(kind: HouseWidgetKind.kind, intent: PickHouse.self, provider: Provider()) { entry in
             HouseWidgetView(entry: entry)
         }
-        .configurationDisplayName("Your house")
-        .description("Your house’s weather, and what’s on or needs a look. The larger size adds Bedtime and Everything off.")
+        .configurationDisplayName("Your home")
+        .description("Your home’s weather, and what’s on or needs a look. The larger size adds Bedtime and Everything off.")
         .supportedFamilies([.systemSmall, .systemMedium])
         .contentMarginsDisabled()
     }

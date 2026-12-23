@@ -172,7 +172,7 @@ class Houses : Activity() {
      * The Houses app hands over its list for the widget as `window.HousesShell.postMessage(json)` (docs/apps.md, "What
      * the page gives the shell"), and asks for hubs nearby the same way. Only frames from the Houses app's own origin
      * are given the object, and only its main frame is believed. A web view too old to say which frame is speaking gets
-     * no bridge at all, so there the widget only ever says "Open Elyir Home to add your house."
+     * no bridge at all, so there the widget only ever says "Open Elyir Home to add your home."
      */
     private fun listen(view: WebView) {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return

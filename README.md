@@ -46,7 +46,7 @@ A tap opens `houses://open/<id>`, and the app opens `https://home.elyir.com/?she
 A house's notifications reach the store app through a sender Elyir runs, and the sender only ever carries sealed
 ones (decided 19 October 2026 in the hub's `docs/apps.md`). The phone makes a key once and keeps it in the keychain
 group it shares with its extensions; a house seals each notification to it the way web push does (RFC 8291,
-aes128gcm). What Apple delivers says only *One of your houses needs a look*; `ios/HousesNotify/`, a notification
+aes128gcm). What Apple delivers says only *One of your homes needs a look*; `ios/HousesNotify/`, a notification
 service extension, opens it on the phone, titles it with the phone's own name for the house and says what the house
 said. If anything is wrong it leaves the plain line. A tap opens that house
 (`https://home.elyir.com/?shell=ios&store=US&open=<label>`).
@@ -138,7 +138,7 @@ else opens `?shell=android&open=<id>` on that house.
 - The Houses app hands over its list with `window.HousesShell.postMessage(JSON.stringify({type: 'houses:list',
   houses: [...]}))` and `{type: 'houses:opened', id}`, through a web message listener that only the Houses app's own
   origin is given and only its main frame is heard on. A web view too old for that gets no bridge, and the widget
-  there says "Open Houses to add your house." The list is kept sealed with a key the Android Keystore holds; a house
+  there says "Open Elyir Home to add your home." The list is kept sealed with a key the Android Keystore holds; a house
   the list no longer has is forgotten, with its last glance.
 - It asks each house about every quarter of an hour with WorkManager, at `https://<lan>` when `/alive` answers there
   within a second and a half, else at the house's own address. When the house does not answer it shows the last

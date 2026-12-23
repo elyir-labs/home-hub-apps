@@ -11,7 +11,7 @@ enum HouseWidgetKind {
 }
 
 struct HouseEntity: AppEntity {
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "House"
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Home"
     static var defaultQuery = HouseQuery()
 
     let id: String
@@ -37,10 +37,10 @@ struct HouseQuery: EntityQuery {
 }
 
 struct PickHouse: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource = "House"
-    static var description = IntentDescription("Choose the house this widget shows.")
+    static var title: LocalizedStringResource = "Home"
+    static var description = IntentDescription("Choose the home this widget shows.")
 
-    @Parameter(title: "House")
+    @Parameter(title: "Home")
     var house: HouseEntity?
 }
 
@@ -56,7 +56,7 @@ struct RunScene: AppIntent {
     static var title: LocalizedStringResource = "Bedtime or Everything off"
     static var isDiscoverable = false
 
-    @Parameter(title: "House")
+    @Parameter(title: "Home")
     var house: String
 
     @Parameter(title: "Routine")

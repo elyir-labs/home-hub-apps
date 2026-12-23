@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /*
- Opens a sealed notification on the phone before it is shown. What arrives says only "One of your houses needs a
+ Opens a sealed notification on the phone before it is shown. What arrives says only "One of your homes needs a
  look"; this puts the phone's own name for the house on it and what the house said (Delivery in Shared/Push.swift).
  If anything is wrong, or time runs out, the plain line is shown as it came.
  */
