@@ -217,7 +217,7 @@ enum Words {
     /// The same line Houses says for a house: what needs somebody, else what the house says of itself.
     static func needs(_ g: Glance) -> String? {
         if g.count > 1 { return "\(g.count) things need a look" }
-        if g.count == 1 || g.needs != nil { return g.needs.flatMap { $0.isEmpty ? nil : $0 } ?? "Something needs a look" }
+        if g.count == 1 || g.needs != nil { return g.needs.flatMap { $0.isEmpty ? nil : $0 } ?? "1 thing needs a look" }
         return nil
     }
 

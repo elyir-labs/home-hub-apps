@@ -115,7 +115,7 @@ final class WidgetTests: XCTestCase {
         let three = Face.make(house: elm, fresh: glance(needs: "The back door lock needs a look", count: 3), kept: nil, tap: nil, now: now)
         XCTAssertEqual(three.lines, ["3 things need a look"])
         let unnamed = Face.make(house: elm, fresh: glance(count: 1), kept: nil, tap: nil, now: now)
-        XCTAssertEqual(unnamed.lines, ["Something needs a look"])
+        XCTAssertEqual(unnamed.lines, ["1 thing needs a look"])
     }
 
     func testAHouseThatDoesNotAnswerShowsItsLastGlanceAndHowOldItIs() {

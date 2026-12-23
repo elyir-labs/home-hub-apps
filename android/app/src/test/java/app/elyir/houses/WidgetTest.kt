@@ -133,7 +133,7 @@ class WidgetTest {
         val three = Face.make(elm, glance(needs = "The back door lock needs a look", count = 3), null, null, now)
         assertEquals(listOf("3 things need a look"), three.lines)
         val unnamed = Face.make(elm, glance(count = 1), null, null, now)
-        assertEquals(listOf("Something needs a look"), unnamed.lines)
+        assertEquals(listOf("1 thing needs a look"), unnamed.lines)
     }
 
     @Test fun aHouseThatDoesNotAnswerShowsItsLastGlanceAndHowOldItIs() {
