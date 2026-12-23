@@ -183,3 +183,21 @@ to TestFlight, numbering each build by the run. Before its first run it needs:
 
 Signing is automatic: with the key, Xcode makes the distribution certificate and the profiles for the app, the widget
 and the notification extension itself, including their App Group and keychain group.
+
+## On your own phone, without the Developer Program
+
+The **Houses Personal** scheme builds the app for a free Apple Account's Personal Team, as `com.elyir.home.dev`, so it
+can be put on a phone from Xcode before there is a paid membership.
+
+1. Add any Apple Account in Xcode > Settings > Accounts.
+2. Run `ios/personal.sh`. It finds that account's Personal Team and writes it to `ios/Personal/Team.xcconfig`, which is
+   never committed. If it can't find one, pass the team ID: `ios/personal.sh ABCDE12345`.
+3. On the phone, turn on Settings > Privacy & Security > Developer Mode and connect it to the Mac.
+4. In Xcode choose the Houses Personal scheme and the phone, then Run. The first time, trust the developer on the phone
+   under Settings > General > VPN & Device Management.
+
+A Personal Team can't sign push notifications, time-sensitive alerts, joining a Wi-Fi from the app, or App Groups, so
+this build leaves them out (`ios/Personal/*.entitlements`): no notices arrive, setting up a hub can't join its Wi-Fi,
+and the widget doesn't see the houses. Everything else, the layout included, is the real app. The app stops opening
+after seven days; Run again renews it. The app and its two extensions take all three of the apps a free account can
+have on a phone at once.
