@@ -144,7 +144,7 @@ class WidgetTest {
 
     @Test fun aHouseNeverReachedSaysSoUnderItsName() {
         val f = Face.make(elm, null, null, null, now)
-        assertEquals("Elm Street", f.name); assertEquals(listOf("Can’t reach it right now"), f.lines)
+        assertEquals("Elm Street", f.name); assertEquals(listOf("Not answering"), f.lines)
         assertNull(f.temp); assertTrue(f.hasHouse)
     }
 

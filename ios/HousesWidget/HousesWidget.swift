@@ -18,7 +18,7 @@ struct HouseWidget: Widget {
             HouseWidgetView(entry: entry)
         }
         .configurationDisplayName("Your house")
-        .description("How the house is, and on the larger size Bedtime and Everything off.")
+        .description("Your house’s weather, and what’s on or needs a look. The larger size adds Bedtime and Everything off.")
         .supportedFamilies([.systemSmall, .systemMedium])
         .contentMarginsDisabled()
     }

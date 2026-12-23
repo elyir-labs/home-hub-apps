@@ -142,7 +142,7 @@ else opens `?shell=android&open=<id>` on that house.
   the list no longer has is forgotten, with its last glance.
 - It asks each house about every quarter of an hour with WorkManager, at `https://<lan>` when `/alive` answers there
   within a second and a half, else at the house's own address. When the house does not answer it shows the last
-  glance and how old it is, or the name and "Can’t reach it right now".
+  glance and how old it is, or the name and "Not answering".
 - What it says is worked out in `Glance.kt`, free of Android, and tested in `WidgetTest.kt` with the same cases as
   `ios/HousesTests/WidgetTests.swift`. The layouts are `res/layout/widget_small.xml` and `widget_medium.xml`; the
   picker shows them as they are, with a sample house.

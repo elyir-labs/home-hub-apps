@@ -23,7 +23,7 @@
 	<key>HousesKeychainGroup</key>
 	<string>$(AppIdentifierPrefix)com.elyir.home.shared</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>To find a new hub next to you and give it your Wi‑Fi. It doesn't look for anything else.</string>
+	<string>Elyir Home uses Bluetooth to find a new hub near you and connect it to your Wi‑Fi. It looks only for Elyir hubs.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_home-hub._tcp</string>
@@ -34,10 +34,10 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>At home, the app talks to your house over your Wi-Fi.</string>
+	<string>Elyir Home connects to your hub over your home network, and finds new hubs on it.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Reads the code on something you are adding to the house.</string>
+	<string>Elyir Home uses the camera to scan the code on a hub or device you’re adding.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Lets you tell the house what to do out loud.</string>
+	<string>Elyir Home uses the microphone when you talk to your house.</string>
 </dict>
 </plist>

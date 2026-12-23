@@ -38,7 +38,7 @@ struct HouseQuery: EntityQuery {
 
 struct PickHouse: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "House"
-    static var description = IntentDescription("Which house this shows.")
+    static var description = IntentDescription("Choose the house this widget shows.")
 
     @Parameter(title: "House")
     var house: HouseEntity?

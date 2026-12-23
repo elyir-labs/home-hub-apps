@@ -127,7 +127,7 @@ final class WidgetTests: XCTestCase {
 
     func testAHouseNeverReachedSaysSoUnderItsName() {
         let f = Face.make(house: elm, fresh: nil, kept: nil, tap: nil, now: now)
-        XCTAssertEqual(f.name, "Elm Street"); XCTAssertEqual(f.lines, ["Can’t reach it right now"])
+        XCTAssertEqual(f.name, "Elm Street"); XCTAssertEqual(f.lines, ["Not answering"])
         XCTAssertNil(f.temp); XCTAssertTrue(f.hasHouse)
     }
 
