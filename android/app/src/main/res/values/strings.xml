@@ -4,8 +4,8 @@
 
     <!-- The widget picker, and the house the widget shows there before it is added. -->
     <string name="widget_name">Your house</string>
-    <string name="widget_small_about">How the house is. A tap opens it.</string>
-    <string name="widget_medium_about">How the house is, with Bedtime and Everything off.</string>
+    <string name="widget_small_about">Your house’s weather, and what’s on or needs a look. Tap to open it.</string>
+    <string name="widget_medium_about">Your house’s weather and what’s on, with Bedtime and Everything off.</string>
     <string name="widget_pick">Which house should this show?</string>
     <string name="widget_house">House</string>
     <string name="widget_sample_name" translatable="false">Home</string>
