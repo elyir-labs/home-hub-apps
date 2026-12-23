@@ -217,7 +217,7 @@ object Words {
     /** The same line Houses says for a house: what needs somebody, else what the house says of itself. */
     fun needs(g: Glance): String? = when {
         g.count > 1 -> "${g.count} things need a look"
-        g.count == 1 || g.needs != null -> g.needs?.takeIf { it.isNotEmpty() } ?: "Something needs a look"
+        g.count == 1 || g.needs != null -> g.needs?.takeIf { it.isNotEmpty() } ?: "1 thing needs a look"
         else -> null
     }
 
