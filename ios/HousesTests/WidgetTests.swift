@@ -42,8 +42,9 @@ final class WidgetTests: XCTestCase {
     }
 
     func testOnlyTheHousesAppsOwnPageIsBelieved() {
-        XCTAssertTrue(Shell.trusts(mainFrame: true, host: "houses.elyir.app"))
-        XCTAssertFalse(Shell.trusts(mainFrame: false, host: "houses.elyir.app"))
+        XCTAssertTrue(Shell.trusts(mainFrame: true, host: "home.elyir.com"))
+        XCTAssertFalse(Shell.trusts(mainFrame: true, host: "houses.elyir.app"))   // the old address is for Home Screen apps only (design/home-move/, A)
+        XCTAssertFalse(Shell.trusts(mainFrame: false, host: "home.elyir.com"))
         XCTAssertFalse(Shell.trusts(mainFrame: true, host: "maple-court.elyir.app"))
         XCTAssertFalse(Shell.trusts(mainFrame: true, host: nil))
         XCTAssertTrue(Shell.trusts(mainFrame: true, host: "localhost", home: URL(string: "http://localhost:5178/")!))
@@ -60,10 +61,10 @@ final class WidgetTests: XCTestCase {
     }
 
     func testTheAppOpensTheHousesAppOnTheHouseTheWidgetAskedFor() {
-        XCTAssertEqual(Shell.start(storefront: "USA", open: "elm").absoluteString, "https://houses.elyir.app/?shell=ios&store=US&open=elm")
-        XCTAssertEqual(Shell.start(storefront: nil, open: "elm").absoluteString, "https://houses.elyir.app/?shell=ios&open=elm")
-        XCTAssertEqual(Shell.start(storefront: "USA", open: nil).absoluteString, "https://houses.elyir.app/?shell=ios&store=US")
-        XCTAssertEqual(Shell.start(storefront: "USA", open: "a b").absoluteString, "https://houses.elyir.app/?shell=ios&store=US")
+        XCTAssertEqual(Shell.start(storefront: "USA", open: "elm").absoluteString, "https://home.elyir.com/?shell=ios&store=US&open=elm")
+        XCTAssertEqual(Shell.start(storefront: nil, open: "elm").absoluteString, "https://home.elyir.com/?shell=ios&open=elm")
+        XCTAssertEqual(Shell.start(storefront: "USA", open: nil).absoluteString, "https://home.elyir.com/?shell=ios&store=US")
+        XCTAssertEqual(Shell.start(storefront: "USA", open: "a b").absoluteString, "https://home.elyir.com/?shell=ios&store=US")
     }
 
     // MARK: asking the house

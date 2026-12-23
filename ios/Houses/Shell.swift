@@ -7,7 +7,7 @@
 import Foundation
 
 enum Shell {
-    static let houses = URL(string: "https://houses.elyir.app/")!
+    static let houses = URL(string: "https://home.elyir.com/")!
 
     /// The address the app opens. StoreKit names the storefront in three letters; the page wants two, and a
     /// storefront it cannot read counts as not the US (design/store-app/, C), so an unknown one is left off.

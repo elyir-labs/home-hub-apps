@@ -203,7 +203,7 @@ final class PushTests: XCTestCase {
         XCTAssertNil(Delivery.house(["h": "../evil"]))
         XCTAssertNil(Delivery.house([:]))
         XCTAssertEqual(Shell.start(storefront: "USA", open: "maple-court").absoluteString,
-                       "https://houses.elyir.app/?shell=ios&store=US&open=maple-court")
+                       "https://home.elyir.com/?shell=ios&store=US&open=maple-court")
     }
 
     private func hex(_ parts: [String]) -> Data {

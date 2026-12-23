@@ -56,8 +56,8 @@ final class NearbyTests: XCTestCase {
     }
 
     func testOnlyTheHousesAppsOwnMainFrameIsBelieved() {
-        XCTAssertTrue(Shell.trusts(mainFrame: true, host: "houses.elyir.app"))
-        XCTAssertFalse(Shell.trusts(mainFrame: false, host: "houses.elyir.app"))
+        XCTAssertTrue(Shell.trusts(mainFrame: true, host: "home.elyir.com"))
+        XCTAssertFalse(Shell.trusts(mainFrame: false, host: "home.elyir.com"))
         XCTAssertFalse(Shell.trusts(mainFrame: true, host: "maple-court.elyir.app"))
         XCTAssertFalse(Shell.trusts(mainFrame: true, host: nil))
     }
