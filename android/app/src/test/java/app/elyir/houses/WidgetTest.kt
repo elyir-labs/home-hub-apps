@@ -55,15 +55,16 @@ class WidgetTest {
     }
 
     @Test fun onlyTheHousesAppsOwnPageIsBelieved() {
-        assertTrue(Shell.trusts(mainFrame = true, host = "houses.elyir.app"))
-        assertFalse(Shell.trusts(mainFrame = false, host = "houses.elyir.app"))
+        assertTrue(Shell.trusts(mainFrame = true, host = "home.elyir.com"))
+        assertFalse(Shell.trusts(mainFrame = true, host = "houses.elyir.app"))   // the old address is for Home Screen apps only (design/home-move/, A)
+        assertFalse(Shell.trusts(mainFrame = false, host = "home.elyir.com"))
         assertFalse(Shell.trusts(mainFrame = true, host = "maple-court.elyir.app"))
         assertFalse(Shell.trusts(mainFrame = true, host = null))
         assertTrue(Shell.trusts(mainFrame = true, host = "10.0.2.2", home = "http://10.0.2.2:5179/"))
     }
 
     @Test fun theWebViewHearsOnlyTheHousesAppsOrigin() {
-        assertEquals("https://houses.elyir.app", Shell.origin())
+        assertEquals("https://home.elyir.com", Shell.origin())
         assertEquals("http://10.0.2.2:5179", Shell.origin("http://10.0.2.2:5179/?try=1"))
     }
 
@@ -79,10 +80,10 @@ class WidgetTest {
     }
 
     @Test fun theAppOpensTheHousesAppOnTheHouseTheWidgetAskedFor() {
-        assertEquals("https://houses.elyir.app/?shell=android&store=US&open=elm", Shell.start(storefront = "USA", open = "elm"))
-        assertEquals("https://houses.elyir.app/?shell=android&open=elm", Shell.start(storefront = null, open = "elm"))
-        assertEquals("https://houses.elyir.app/?shell=android&store=US", Shell.start(storefront = "USA", open = null))
-        assertEquals("https://houses.elyir.app/?shell=android&store=US", Shell.start(storefront = "USA", open = "a b"))
+        assertEquals("https://home.elyir.com/?shell=android&store=US&open=elm", Shell.start(storefront = "USA", open = "elm"))
+        assertEquals("https://home.elyir.com/?shell=android&open=elm", Shell.start(storefront = null, open = "elm"))
+        assertEquals("https://home.elyir.com/?shell=android&store=US", Shell.start(storefront = "USA", open = null))
+        assertEquals("https://home.elyir.com/?shell=android&store=US", Shell.start(storefront = "USA", open = "a b"))
     }
 
     // Asking the house

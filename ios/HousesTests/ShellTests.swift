@@ -4,17 +4,17 @@ import XCTest
 
 final class ShellTests: XCTestCase {
     func testOpensTheHousesAppSayingItIsTheIOSShellAndTheStorefront() {
-        XCTAssertEqual(Shell.start(storefront: "USA").absoluteString, "https://houses.elyir.app/?shell=ios&store=US")
+        XCTAssertEqual(Shell.start(storefront: "USA").absoluteString, "https://home.elyir.com/?shell=ios&store=US")
     }
 
     func testAStorefrontItCannotNameIsLeftOffSoThePageTreatsItAsNotTheUS() {
-        XCTAssertEqual(Shell.start(storefront: "CAN").absoluteString, "https://houses.elyir.app/?shell=ios")
-        XCTAssertEqual(Shell.start(storefront: nil).absoluteString, "https://houses.elyir.app/?shell=ios")
-        XCTAssertEqual(Shell.start(storefront: "gb").absoluteString, "https://houses.elyir.app/?shell=ios&store=GB")
+        XCTAssertEqual(Shell.start(storefront: "CAN").absoluteString, "https://home.elyir.com/?shell=ios")
+        XCTAssertEqual(Shell.start(storefront: nil).absoluteString, "https://home.elyir.com/?shell=ios")
+        XCTAssertEqual(Shell.start(storefront: "gb").absoluteString, "https://home.elyir.com/?shell=ios&store=GB")
     }
 
     func testTheHousesAppAndEveryHouseInsideItStay() {
-        XCTAssertFalse(Shell.opensOutside(URL(string: "https://houses.elyir.app/add")!, mainFrame: true))
+        XCTAssertFalse(Shell.opensOutside(URL(string: "https://home.elyir.com/add")!, mainFrame: true))
         XCTAssertFalse(Shell.opensOutside(URL(string: "https://maple-court.elyir.app/?app=1")!, mainFrame: false))
         XCTAssertFalse(Shell.opensOutside(URL(string: "https://192-168-1-53.maple-court.home.elyir.app/?app=1")!, mainFrame: false))
         XCTAssertFalse(Shell.opensOutside(URL(string: "https://hub.elyir.com/try/?app=1&shell=ios")!, mainFrame: false))

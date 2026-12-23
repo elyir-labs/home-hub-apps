@@ -117,7 +117,7 @@ class Houses : Activity() {
     /**
      * A debug build can be pointed at a dev server, the way the iOS scheme's `-houses` argument does it:
      * `adb shell am start -n com.elyir.home/app.elyir.houses.Houses -e houses http://10.0.2.2:5174/`. It is kept until
-     * `-e houses ""` clears it. A release build always opens houses.elyir.app.
+     * `-e houses ""` clears it. A release build always opens home.elyir.com.
      */
     private fun devHome(): String? {
         if (!BuildConfig.DEBUG) return null

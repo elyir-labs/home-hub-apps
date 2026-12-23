@@ -10,7 +10,7 @@ import java.net.URI
 import java.net.URISyntaxException
 
 object Shell {
-    const val HOUSES = "https://houses.elyir.app/"
+    const val HOUSES = "https://home.elyir.com/"
 
     /**
      * The address the app opens. A storefront it cannot read counts as not the US (design/store-app/, C), so it is left

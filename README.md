@@ -1,13 +1,13 @@
 # Elyir Home Hub apps
 
 The phone apps for [Elyir Home Hub](https://hub.elyir.com). Each one is a native shell around the Houses app at
-`houses.elyir.app`. The house's own panel comes from the house and never from the app, so a house never runs a
+`home.elyir.com`. The house's own panel comes from the house and never from the app, so a house never runs a
 panel older than its hub, and an app update never waits on a review to reach one.
 
 What the shells owe the page, and why they are shells, is decided in the hub's repository:
 [`docs/apps.md`](https://github.com/elyir-labs/home-hub/blob/development/docs/apps.md). In short:
 
-- The app opens `https://houses.elyir.app/?shell=ios&store=US` (`shell=android` on Android), with the storefront
+- The app opens `https://home.elyir.com/?shell=ios&store=US` (`shell=android` on Android), with the storefront
   as two letters, or with no `store` when it cannot tell. The page decides what the stores allow from that
   (`design/store-app/`, C).
 - Anything opened toward somewhere other than the Houses app (paying, a help page) goes to the system browser.
@@ -39,7 +39,7 @@ It asks the house itself and never a server of ours, which takes three things fr
 - **The two words.** `POST {base}/home/intent/asleep` (Bedtime) and `/home/intent/away` (Everything off), with the
   same pass. Until its next refresh the widget then says the panel's own words, or that it couldn't reach the house.
 
-A tap opens `houses://open/<id>`, and the app opens `https://houses.elyir.app/?shell=ios&store=US&open=<id>`.
+A tap opens `houses://open/<id>`, and the app opens `https://home.elyir.com/?shell=ios&store=US&open=<id>`.
 
 ## Notifications (iOS)
 
@@ -49,7 +49,7 @@ group it shares with its extensions; a house seals each notification to it the w
 aes128gcm). What Apple delivers says only *One of your houses needs a look*; `ios/HousesNotify/`, a notification
 service extension, opens it on the phone, titles it with the phone's own name for the house and says what the house
 said. If anything is wrong it leaves the plain line. A tap opens that house
-(`https://houses.elyir.app/?shell=ios&store=US&open=<label>`).
+(`https://home.elyir.com/?shell=ios&store=US&open=<label>`).
 
 - **The page asks** `{type: 'houses:push-identity'}` on the same `houses` handler, from its own main frame only. The
   app asks the person, registers with Apple, and answers with an event, `houses:push-identity`, whose `detail` is

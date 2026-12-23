@@ -9,19 +9,19 @@ import org.junit.Test
 /** The same cases as ios/HousesTests/ShellTests.swift, saying android where iOS says ios. */
 class ShellTest {
     @Test fun opensTheHousesAppSayingItIsTheAndroidShellAndTheStorefront() {
-        assertEquals("https://houses.elyir.app/?shell=android&store=US", Shell.start(storefront = "US"))
-        assertEquals("https://houses.elyir.app/?shell=android&store=US", Shell.start(storefront = "USA"))
+        assertEquals("https://home.elyir.com/?shell=android&store=US", Shell.start(storefront = "US"))
+        assertEquals("https://home.elyir.com/?shell=android&store=US", Shell.start(storefront = "USA"))
     }
 
     @Test fun aStorefrontItCannotNameIsLeftOffSoThePageTreatsItAsNotTheUS() {
-        assertEquals("https://houses.elyir.app/?shell=android", Shell.start(storefront = "CAN"))
-        assertEquals("https://houses.elyir.app/?shell=android", Shell.start(storefront = null))
-        assertEquals("https://houses.elyir.app/?shell=android", Shell.start(storefront = ""))
-        assertEquals("https://houses.elyir.app/?shell=android&store=GB", Shell.start(storefront = "gb"))
+        assertEquals("https://home.elyir.com/?shell=android", Shell.start(storefront = "CAN"))
+        assertEquals("https://home.elyir.com/?shell=android", Shell.start(storefront = null))
+        assertEquals("https://home.elyir.com/?shell=android", Shell.start(storefront = ""))
+        assertEquals("https://home.elyir.com/?shell=android&store=GB", Shell.start(storefront = "gb"))
     }
 
     @Test fun theHousesAppAndEveryHouseInsideItStay() {
-        assertFalse(Shell.opensOutside("https://houses.elyir.app/add", mainFrame = true))
+        assertFalse(Shell.opensOutside("https://home.elyir.com/add", mainFrame = true))
         assertFalse(Shell.opensOutside("https://maple-court.elyir.app/?app=1", mainFrame = false))
         assertFalse(Shell.opensOutside("https://192-168-1-53.maple-court.home.elyir.app/?app=1", mainFrame = false))
         assertFalse(Shell.opensOutside("https://hub.elyir.com/try/?app=1&shell=android", mainFrame = false))
