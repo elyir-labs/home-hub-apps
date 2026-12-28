@@ -1,7 +1,7 @@
 # Elyir Home Hub apps
 
-The phone apps for [Elyir Home Hub](https://hub.elyir.com). Each one is a native shell around the Houses app at
-`home.elyir.com`. The house's own panel comes from the house and never from the app, so a house never runs a
+The phone apps for [Elyir Home Hub](https://hub.elyir.com). Each one is a native shell around the Elyir Home web app
+at `home.elyir.com`. The home's own panel comes from its hub and never from the app, so a home never runs a
 panel older than its hub, and an app update never waits on a review to reach one.
 
 What the shells owe the page, and why they are shells, is decided in the hub's repository:
@@ -10,51 +10,51 @@ What the shells owe the page, and why they are shells, is decided in the hub's r
 - The app opens `https://home.elyir.com/?shell=ios&store=US` (`shell=android` on Android), with the storefront
   as two letters, or with no `store` when it cannot tell. The page decides what the stores allow from that
   (`design/store-app/`, C).
-- Anything opened toward somewhere other than the Houses app (paying, a help page) goes to the system browser.
+- Anything opened toward somewhere other than the Elyir Home web app (paying, a help page) goes to the system browser.
   Paying never happens inside the app.
 - On a phone that keeps its own side column (the iPhone Duo), the app says where it is as `window.shellColumn` and a
   `shell:column` event, so the page can put its bar in it (iOS: `ios/Houses/Column.swift`). The iOS app is built
   with Xcode 27.1 or later: built with an older SDK, iOS keeps the app out of that column altogether.
-- Nothing here draws a house. If a screen of the house needs changing, it changes in the hub's repository.
+- Nothing here draws a home. If a screen of the home needs changing, it changes in the hub's repository.
 
 ## The widget
 
-One widget, decided on 20 October 2026 in the hub's `design/widget/`: the small size says how a house is (its name,
-its weather, and the line Houses says for it, in the lamp when something needs a look), and the medium size adds
-Bedtime and Everything off. A tap on either button runs it on the house; a tap anywhere else opens that house in
-the app. Each widget is set to one house when it is added, and starts on the house last opened. iOS:
+One widget, decided on 20 October 2026 in the hub's `design/widget/`: the small size says how a home is (its name,
+its weather, and the line Elyir Home says for it, in the lamp when something needs a look), and the medium size adds
+Bedtime and Everything off. A tap on either button runs it on the home; a tap anywhere else opens that home in
+the app. Each widget is set to one home when it is added, and starts on the home last opened. iOS:
 `ios/HousesWidget/`, with what it says worked out in `ios/Shared/` and tested in `ios/HousesTests/WidgetTests.swift`.
 
-It asks the house itself and never a server of ours, which takes three things from the Houses app and the house:
+It asks the hub itself and never a server of ours, which takes three things from the web app and the hub:
 
-- **The list.** Inside the app the Houses app posts `{type: 'houses:list', houses: [{id, name, origin, lan, token}]}`
+- **The list.** Inside the app the web app posts `{type: 'houses:list', houses: [{id, name, origin, lan, token}]}`
   to `window.webkit.messageHandlers.houses` when it loads and whenever the list changes, and
-  `{type: 'houses:opened', id}` when a house is opened. Only the Houses app's own page is believed (its main frame,
-  on its own host). The list, with each house's pass, is kept in a keychain group the app and the widget share; a
-  house the list no longer has is forgotten, with its last glance.
+  `{type: 'houses:opened', id}` when a home is opened. Only the web app's own page is believed (its main frame,
+  on its own host). The list, with each home's pass, is kept in a keychain group the app and the widget share; a
+  home the list no longer has is forgotten, with its last glance.
 - **The glance.** `GET {base}/glance` with `Authorization: Bearer <token>` answers
   `{name, temp, sky, said: [one or two lines], needs, count, at}`. The base is `https://<lan>` when `/alive` answers
-  there within a second and a half, else the house's own address: the Houses app's rule. Asked about every quarter
-  of an hour; when the house does not answer, the widget shows the last glance and how old it is.
+  there within a second and a half, else the home's own address: the web app's rule. Asked about every quarter
+  of an hour; when the hub does not answer, the widget shows the last glance and how old it is.
 - **The two words.** `POST {base}/home/intent/asleep` (Bedtime) and `/home/intent/away` (Everything off), with the
-  same pass. Until its next refresh the widget then says the panel's own words, or that it couldn't reach the house.
+  same pass. Until its next refresh the widget then says the panel's own words, or that it couldn't reach the hub.
 
 A tap opens `houses://open/<id>`, and the app opens `https://home.elyir.com/?shell=ios&store=US&open=<id>`.
 
 ## Notifications (iOS)
 
-A house's notifications reach the store app through a sender Elyir runs, and the sender only ever carries sealed
+A home's notifications reach the store app through a sender Elyir runs, and the sender only ever carries sealed
 ones (decided 19 October 2026 in the hub's `docs/apps.md`). The phone makes a key once and keeps it in the keychain
-group it shares with its extensions; a house seals each notification to it the way web push does (RFC 8291,
+group it shares with its extensions; a hub seals each notification to it the way web push does (RFC 8291,
 aes128gcm). What Apple delivers says only *One of your homes needs a look*; `ios/HousesNotify/`, a notification
-service extension, opens it on the phone, titles it with the phone's own name for the house and says what the house
-said. If anything is wrong it leaves the plain line. A tap opens that house
+service extension, opens it on the phone, titles it with the phone's own name for the home and says what the hub
+said. If anything is wrong it leaves the plain line. A tap opens that home
 (`https://home.elyir.com/?shell=ios&store=US&open=<label>`).
 
 - **The page asks** `{type: 'houses:push-identity'}` on the same `houses` handler, from its own main frame only. The
   app asks the person, registers with Apple, and answers with an event, `houses:push-identity`, whose `detail` is
   `{kind: "apns", token, env: "sandbox" | "production", p256dh, auth}`, or `{denied: true}`, or `{error}`.
-  `{type: 'houses:push-off'}` is answered with `houses:push-off`, `{ok: true}`; the houses are told by the page.
+  `{type: 'houses:push-off'}` is answered with `houses:push-off`, `{ok: true}`; the homes are told by the page.
 - **What arrives** is `{"aps": {"alert": {...}, "mutable-content": 1, "thread-id": <house>}, "h": <label>, "s": <sealed, base64url>}`,
   and the sealed part is `{id, class, text, subject, house, label, at, tag}`.
 
@@ -67,13 +67,13 @@ keychain group for `com.elyir.home.notify`), and the sender needs Elyir's APNs k
 ## Setting up a hub (iOS)
 
 Decided on 18 December 2026 in the hub's `design/app-setup/` (A with B's press): Elyir Home finds a new hub by
-itself and gives it the house's Wi-Fi over Bluetooth, while the phone stays on its own Wi-Fi. The Houses app draws
+itself and gives it the home's Wi-Fi over Bluetooth, while the phone stays on its own Wi-Fi. The web app draws
 every screen and does the handshake with the code on the hub's label; **the app carries bytes and never knows what
 they say**, so a fix to the setup never waits on review. The contract is the hub's `docs/apps.md`, *Setting up a hub
 from the app*. iOS: `ios/Houses/NearbyShell.swift`, with its rules in `ios/Houses/Nearby.swift` and tested in
 `ios/HousesTests/NearbyTests.swift`.
 
-- **Looking.** `{type: 'nearby:look'}` on the same `houses` handler, from the Houses app's own main frame only. The
+- **Looking.** `{type: 'nearby:look'}` on the same `houses` handler, from the web app's own main frame only. The
   first look is what asks the person for Bluetooth. The app looks for the hub's setup service
   (`6e1f0001-4c2b-4f61-9a3e-6c7970686f6e`) and for `_home-hub._tcp` on this Wi-Fi, and answers `houses:nearby`
   `{found: [...]}` whenever a hub comes or goes or its signal moves, until `{type: 'nearby:stop'}`. A hub is
@@ -116,7 +116,7 @@ export ANDROID_HOME=~/Library/Android/sdk
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-A debug build can be pointed at the Houses app's dev server, which the emulator reaches as `10.0.2.2`, the way the
+A debug build can be pointed at the web app's dev server, which the emulator reaches as `10.0.2.2`, the way the
 iOS scheme's `-houses` argument does it. It is kept until it is cleared with `-e houses ""`, and is read when the app
 starts, so `adb shell am force-stop com.elyir.home` first if it is already running:
 
@@ -130,29 +130,29 @@ page, so for reading a code on an emulator use `adb reverse tcp:5174 tcp:5174` a
 ### The widget
 
 The same widget as iOS (`design/widget/` in the hub's repository, decided 20 October 2026), saying the same things
-in the same cases: the small size is how a house is, and the medium adds Bedtime and Everything off. The launcher's
+in the same cases: the small size is how a home is, and the medium adds Bedtime and Everything off. The launcher's
 picker lists both sizes; either one made wide enough becomes the medium. When one is added and there is more than
-one house, it asks which, starting on the house last opened. A tap on a button runs it on the house; a tap anywhere
-else opens `?shell=android&open=<id>` on that house.
+one home, it asks which, starting on the home last opened. A tap on a button runs it on the home; a tap anywhere
+else opens `?shell=android&open=<id>` on that home.
 
-- The Houses app hands over its list with `window.HousesShell.postMessage(JSON.stringify({type: 'houses:list',
-  houses: [...]}))` and `{type: 'houses:opened', id}`, through a web message listener that only the Houses app's own
+- The web app hands over its list with `window.HousesShell.postMessage(JSON.stringify({type: 'houses:list',
+  houses: [...]}))` and `{type: 'houses:opened', id}`, through a web message listener that only the web app's own
   origin is given and only its main frame is heard on. A web view too old for that gets no bridge, and the widget
-  there says "Open Elyir Home to add your home." The list is kept sealed with a key the Android Keystore holds; a house
+  there says "Open Elyir Home to add your home." The list is kept sealed with a key the Android Keystore holds; a home
   the list no longer has is forgotten, with its last glance.
-- It asks each house about every quarter of an hour with WorkManager, at `https://<lan>` when `/alive` answers there
-  within a second and a half, else at the house's own address. When the house does not answer it shows the last
+- It asks each hub about every quarter of an hour with WorkManager, at `https://<lan>` when `/alive` answers there
+  within a second and a half, else at the home's own address. When the hub does not answer it shows the last
   glance and how old it is, or the name and "Not answering".
 - What it says is worked out in `Glance.kt`, free of Android, and tested in `WidgetTest.kt` with the same cases as
   `ios/HousesTests/WidgetTests.swift`. The layouts are `res/layout/widget_small.xml` and `widget_medium.xml`; the
-  picker shows them as they are, with a sample house.
+  picker shows them as they are, with a sample home.
 
 ### Setting up a hub
 
-A new hub is found and given the house's Wi-Fi from inside the app (`design/app-setup/` in the hub's repository, A with
-B's press, decided 18 December 2026; the contract is `docs/apps.md`, "Setting up a hub from the app"). The Houses app
+A new hub is found and given the home's Wi-Fi from inside the app (`design/app-setup/` in the hub's repository, A with
+B's press, decided 18 December 2026; the contract is `docs/apps.md`, "Setting up a hub from the app"). The web app
 draws every screen and does the handshake with the hub itself; a web view has no Bluetooth, so the shell only carries
-bytes, on the same `HousesShell` listener as the widget's list, heard from the Houses app's own main frame only.
+bytes, on the same `HousesShell` listener as the widget's list, heard from the web app's own main frame only.
 
 - `{type: 'nearby:look'}` asks for Bluetooth the first time (Android 12 and later: nearby devices, marked as never
   used for location; before 12, location), scans for hubs advertising the setup service, and looks for
@@ -198,6 +198,6 @@ can be put on a phone from Xcode before there is a paid membership.
 
 A Personal Team can't sign push notifications, time-sensitive alerts, joining a Wi-Fi from the app, or App Groups, so
 this build leaves them out (`ios/Personal/*.entitlements`): no notices arrive, setting up a hub can't join its Wi-Fi,
-and the widget doesn't see the houses. Everything else, the layout included, is the real app. The app stops opening
+and the widget doesn't see the homes. Everything else, the layout included, is the real app. The app stops opening
 after seven days; Run again renews it. The app and its two extensions take all three of the apps a free account can
 have on a phone at once.

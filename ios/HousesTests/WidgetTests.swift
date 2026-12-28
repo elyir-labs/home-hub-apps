@@ -147,7 +147,7 @@ final class WidgetTests: XCTestCase {
         XCTAssertNil(Face.make(house: elm, fresh: glance(), kept: nil, tap: bed, now: now).said)
     }
 
-    func testTheButtonsAreTheRoutinesRowsWords() {
+    func testTheButtonsAreTheScenesRowsWords() {
         XCTAssertEqual(HouseScene.allCases.map(\.title), ["Bedtime", "Everything off"])
         XCTAssertEqual(Face.refresh, 15 * 60)
     }

@@ -164,7 +164,7 @@ class WidgetTest {
         assertNull(Face.make(elm, glance(), null, bed, now).said)
     }
 
-    @Test fun theButtonsAreTheRoutinesRowsWords() {
+    @Test fun theButtonsAreTheScenesRowsWords() {
         assertEquals(listOf("Bedtime", "Everything off"), HouseScene.entries.map { it.title })
         assertEquals(15 * 60 * 1000L, Face.REFRESH_MILLIS)
     }

@@ -45,7 +45,7 @@ struct PickHouse: WidgetConfigurationIntent {
 }
 
 extension HouseScene: AppEnum {
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Routine"
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Scene"
     static var caseDisplayRepresentations: [HouseScene: DisplayRepresentation] = [
         .asleep: "Bedtime",
         .away: "Everything off",
@@ -59,7 +59,7 @@ struct RunScene: AppIntent {
     @Parameter(title: "Home")
     var house: String
 
-    @Parameter(title: "Routine")
+    @Parameter(title: "Scene")
     var scene: HouseScene
 
     init() {}
