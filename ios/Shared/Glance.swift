@@ -61,7 +61,7 @@ struct Kept: Codable, Equatable {
     let got: Date
 }
 
-/// The two things people say to a whole house, as the panel's routines row has them.
+/// The two scenes for the whole home, in the panel's words.
 enum HouseScene: String, Codable, CaseIterable, Sendable {
     case asleep, away
 

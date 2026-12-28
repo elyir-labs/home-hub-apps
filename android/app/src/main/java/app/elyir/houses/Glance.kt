@@ -81,7 +81,7 @@ data class Kept(val glance: Glance, val got: Long) {
     }
 }
 
-/** The two things people say to a whole house, as the panel's routines row has them. */
+/** The two scenes for the whole home, in the panel's words. */
 enum class HouseScene(val title: String, val done: String) {
     asleep("Bedtime", "Good night. Everything is off."),
     away("Everything off", "Everything is off.");
